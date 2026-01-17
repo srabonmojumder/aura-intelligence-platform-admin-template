@@ -77,9 +77,9 @@ export default function AlertFeed({
         const priorityOrder = { P1: 0, P2: 1, P3: 2, P4: 3 }
         return priorityOrder[a.priority] - priorityOrder[b.priority]
       } else if (sortBy === 'time') {
-        return new Date(b.detectedAt).getTime() - new Date(a.detectedAt).getTime()
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       } else {
-        return (b.estimatedROI || 0) - (a.estimatedROI || 0)
+        return (b.roi || 0) - (a.roi || 0)
       }
     })
 
@@ -202,17 +202,17 @@ export default function AlertFeed({
                 <div className="grid grid-cols-2 gap-3 text-xs mb-3">
                   <div className="flex items-center gap-1.5 text-slate-400">
                     <MapPin className="w-3.5 h-3.5" />
-                    <span>{alert.site} - {alert.zone}</span>
+                    <span>{alert.siteName} - {alert.zoneName}</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-slate-400">
                     <Clock className="w-3.5 h-3.5" />
-                    <span>{formatDistanceToNow(new Date(alert.detectedAt), { addSuffix: true })}</span>
+                    <span>{formatDistanceToNow(new Date(alert.createdAt || Date.now()), { addSuffix: true })}</span>
                   </div>
-                  {alert.estimatedROI && (
+                  {alert.roi && (
                     <div className="flex items-center gap-1.5 text-healthy-400 col-span-2">
                       <TrendingUp className="w-3.5 h-3.5" />
                       <span className="font-semibold">
-                        ROI: £{alert.estimatedROI.toLocaleString()}/year
+                        ROI: {alert.roi > 100 ? `£${alert.roi.toLocaleString()}/year` : `${alert.roi}x Return`}
                       </span>
                     </div>
                   )}

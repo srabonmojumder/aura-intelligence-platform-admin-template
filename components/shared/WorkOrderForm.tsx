@@ -34,11 +34,11 @@ const teams = [
 
 export default function WorkOrderForm({ alert, onSubmit, onCancel }: WorkOrderFormProps) {
   const [formData, setFormData] = useState<WorkOrderData>({
-    title: alert ? `${alert.type} - ${alert.site}` : '',
+    title: alert ? `${alert.type} - ${alert.siteName}` : '',
     description: alert?.description || '',
     priority: alert?.priority || 'P3',
-    site: alert?.site || '',
-    zone: alert?.zone || '',
+    site: alert?.siteName || '',
+    zone: alert?.zoneName || '',
     estimatedCost: 0,
     assignedTeam: '',
     scheduledDate: new Date().toISOString().split('T')[0],
@@ -114,9 +114,8 @@ export default function WorkOrderForm({ alert, onSubmit, onCancel }: WorkOrderFo
               type="text"
               value={formData.title}
               onChange={(e) => updateField('title', e.target.value)}
-              className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${
-                errors.title ? 'border-critical-500' : 'border-white/10'
-              }`}
+              className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${errors.title ? 'border-critical-500' : 'border-white/10'
+                }`}
               placeholder="e.g., Fix irrigation system in Zone A"
             />
             {errors.title && (
@@ -133,9 +132,8 @@ export default function WorkOrderForm({ alert, onSubmit, onCancel }: WorkOrderFo
               value={formData.description}
               onChange={(e) => updateField('description', e.target.value)}
               rows={4}
-              className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 resize-none ${
-                errors.description ? 'border-critical-500' : 'border-white/10'
-              }`}
+              className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 resize-none ${errors.description ? 'border-critical-500' : 'border-white/10'
+                }`}
               placeholder="Detailed description of the work to be performed..."
             />
             {errors.description && (
@@ -154,17 +152,16 @@ export default function WorkOrderForm({ alert, onSubmit, onCancel }: WorkOrderFo
                   key={priority}
                   type="button"
                   onClick={() => updateField('priority', priority)}
-                  className={`px-4 py-3 rounded-lg font-medium transition-all ${
-                    formData.priority === priority
+                  className={`px-4 py-3 rounded-lg font-medium transition-all ${formData.priority === priority
                       ? priority === 'P1'
                         ? 'bg-critical-500 text-white'
                         : priority === 'P2'
-                        ? 'bg-urgent-500 text-white'
-                        : priority === 'P3'
-                        ? 'bg-warning-500 text-white'
-                        : 'bg-info-500 text-white'
+                          ? 'bg-urgent-500 text-white'
+                          : priority === 'P3'
+                            ? 'bg-warning-500 text-white'
+                            : 'bg-info-500 text-white'
                       : 'bg-slate-700/50 text-slate-400 hover:bg-slate-700'
-                  }`}
+                    }`}
                 >
                   {priority}
                 </button>
@@ -183,9 +180,8 @@ export default function WorkOrderForm({ alert, onSubmit, onCancel }: WorkOrderFo
                 type="text"
                 value={formData.site}
                 onChange={(e) => updateField('site', e.target.value)}
-                className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${
-                  errors.site ? 'border-critical-500' : 'border-white/10'
-                }`}
+                className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${errors.site ? 'border-critical-500' : 'border-white/10'
+                  }`}
                 placeholder="Site name"
               />
               {errors.site && (
@@ -200,9 +196,8 @@ export default function WorkOrderForm({ alert, onSubmit, onCancel }: WorkOrderFo
                 type="text"
                 value={formData.zone}
                 onChange={(e) => updateField('zone', e.target.value)}
-                className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${
-                  errors.zone ? 'border-critical-500' : 'border-white/10'
-                }`}
+                className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${errors.zone ? 'border-critical-500' : 'border-white/10'
+                  }`}
                 placeholder="Zone identifier"
               />
               {errors.zone && (
@@ -220,9 +215,8 @@ export default function WorkOrderForm({ alert, onSubmit, onCancel }: WorkOrderFo
             <select
               value={formData.assignedTeam}
               onChange={(e) => updateField('assignedTeam', e.target.value)}
-              className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-info-500 ${
-                errors.assignedTeam ? 'border-critical-500' : 'border-white/10'
-              }`}
+              className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-info-500 ${errors.assignedTeam ? 'border-critical-500' : 'border-white/10'
+                }`}
             >
               <option value="">Select a team...</option>
               {teams.map((team) => (
@@ -260,9 +254,8 @@ export default function WorkOrderForm({ alert, onSubmit, onCancel }: WorkOrderFo
                 onChange={(e) => updateField('estimatedDuration', parseFloat(e.target.value))}
                 min="0.5"
                 step="0.5"
-                className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${
-                  errors.estimatedDuration ? 'border-critical-500' : 'border-white/10'
-                }`}
+                className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${errors.estimatedDuration ? 'border-critical-500' : 'border-white/10'
+                  }`}
               />
               {errors.estimatedDuration && (
                 <p className="text-critical-400 text-sm mt-1">{errors.estimatedDuration}</p>
@@ -282,9 +275,8 @@ export default function WorkOrderForm({ alert, onSubmit, onCancel }: WorkOrderFo
               onChange={(e) => updateField('estimatedCost', parseFloat(e.target.value))}
               min="0"
               step="10"
-              className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${
-                errors.estimatedCost ? 'border-critical-500' : 'border-white/10'
-              }`}
+              className={`w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-info-500 ${errors.estimatedCost ? 'border-critical-500' : 'border-white/10'
+                }`}
               placeholder="0"
             />
             {errors.estimatedCost && (
